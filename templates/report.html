@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block title %}Analysis Report{% endblock %}
+{% block breadcrumb %}Analysis Report{% endblock %}
+{% block content %}
+<section class="page-heading">
+  <div><div class="eyebrow"><span class="eyebrow-line"></span> SAVED REVIEW</div><h1>Detailed <span class="text-gradient">report</span></h1><p class="lead">A structured summary of the model output and general educational information.</p></div>
+  <a class="button button-secondary" href="{{ url_for('history_page') }}">← Back to history</a>
+</section>
+<div id="fullReport" class="full-report" data-record-id="{{ record_id }}"><div class="history-loading"><span class="button-spinner"></span> Loading report…</div></div>
+{% endblock %}

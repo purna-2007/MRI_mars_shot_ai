@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block title %}Analysis History{% endblock %}
+{% block breadcrumb %}Analysis History{% endblock %}
+{% block content %}
+<section class="page-heading">
+  <div><div class="eyebrow"><span class="eyebrow-line"></span> LOCAL ARCHIVE</div><h1>Analysis <span class="text-gradient">history</span></h1><p class="lead">Reports are stored locally in SQLite. Uploaded images are served only through this application.</p></div>
+  <a class="button button-primary" href="{{ url_for('analysis_page') }}"><span>＋</span> New analysis</a>
+</section>
+<section class="section-card history-card">
+  <div class="section-title-row"><div><span class="eyebrow">SAVED ON THIS DEVICE</span><h2>Previous analyses</h2></div><span class="small-tag" id="historyCount">LOADING…</span></div>
+  <div id="historyList" class="history-list" aria-live="polite"><div class="history-loading"><span class="button-spinner"></span> Loading local records…</div></div>
+</section>
+<div class="notice notice-info history-privacy"><span class="notice-icon">◈</span><p>Image files are kept outside the public static directory and are not uploaded to a cloud storage service. Keep this device secure when viewing health-related images.</p></div>
+{% endblock %}

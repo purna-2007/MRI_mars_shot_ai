@@ -1,0 +1,31 @@
+# Environment
+.env
+.env.*
+!.env.example
+.venv/
+venv/
+
+# Python cache
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Uploaded files and private data
+uploads/*
+!uploads/.gitkeep
+
+database/*
+!database/.gitkeep
+
+# Dataset and model files
+*.h5
+*.keras
+*.weights.h5
+*.sqlite3
+
+# IDE
+.vscode/
+
+# OS files
+.DS_Store
+Thumbs.db

@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block title %}AI Medical Assistant{% endblock %}
+{% block breadcrumb %}AI Medical Assistant{% endblock %}
+{% block content %}
+<section class="page-heading assistant-heading">
+  <div><div class="eyebrow"><span class="eyebrow-line"></span> EDUCATIONAL CONVERSATION</div><h1>AI medical <span class="text-gradient">assistant</span></h1><p class="lead">Ask for plain-language explanations of general brain MRI and tumor information.</p></div>
+  <button class="button button-quiet clear-chat" id="clearChat" type="button"><span>⌫</span> Clear conversation</button>
+</section>
+<div class="notice {% if llm_configured %}notice-info{% else %}notice-warning{% endif %}" id="assistantConfigNotice">
+  {% if llm_configured %}<span class="notice-icon">i</span><p><strong>Privacy note.</strong> Messages are sent to the configured LLM provider. Do not include names, dates of birth, or other identifying information. MRI images are not sent.</p>
+  {% else %}<span class="notice-icon">!</span><p><strong>Assistant not configured.</strong> Add <code>GEMINI_API_KEY</code> or <code>OPENAI_API_KEY</code> to your local <code>.env</code> file and restart Flask. The assistant will not generate replies until configured.</p>{% endif %}
+</div>
+<section class="chat-shell section-card" data-configured="{{ 'true' if llm_configured else 'false' }}">
+  <div class="chat-topline"><div class="assistant-identity"><span class="assistant-avatar">✳</span><span><strong>Neuro guide</strong><small><i></i> Educational assistant</small></span></div><span class="context-chip" id="analysisContextChip">No analysis attached</span></div>
+  <div class="chat-messages" id="chatMessages" role="log" aria-live="polite" aria-relevant="additions">
+    <div class="welcome-message" id="welcomeMessage"><span class="welcome-orb">✳</span><h2>How can I help you understand?</h2><p>I can explain general medical terms and the model's category in plain language. I can't diagnose or interpret the scan.</p><div class="prompt-suggestions"><button type="button" data-prompt="What does a glioma mean in simple language?">What is a glioma?</button><button type="button" data-prompt="What does the model's confidence score mean?">Explain the model score</button><button type="button" data-prompt="What should I ask my doctor about this result?">Questions for my doctor</button></div></div>
+  </div>
+  <div class="typing-indicator" id="typingIndicator" hidden><span><i></i><i></i><i></i></span><small>Preparing an educational response…</small></div>
+  <form class="chat-composer" id="chatForm"><label for="chatInput" class="sr-only">Ask a medical information question</label><textarea id="chatInput" rows="1" maxlength="4000" placeholder="Ask a general medical information question…" required></textarea><button class="send-button" id="sendChat" type="submit" aria-label="Send message"><span>↑</span><i class="button-spinner" hidden></i></button><span class="composer-hint">Educational information only · Not medical advice</span></form>
+</section>
+{% endblock %}

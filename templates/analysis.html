@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+{% block title %}MRI Analysis{% endblock %}
+{% block breadcrumb %}MRI Analysis{% endblock %}
+{% block content %}
+<section class="page-heading">
+  <div><div class="eyebrow"><span class="eyebrow-line"></span> MODEL REVIEW</div><h1>MRI <span class="text-gradient">analysis</span></h1><p class="lead">Upload an image to see the model's four-class prediction and educational report.</p></div>
+  <span class="pill pill-muted"><i></i> Original CNN · No retraining</span>
+</section>
+<div class="notice notice-warning"><span class="notice-icon">!</span><p><strong>Research prototype only.</strong> This image classifier cannot diagnose or replace a radiologist's review of the original scan.</p></div>
+<div class="analysis-layout">
+  <section class="section-card upload-card">
+    <div class="section-title-row"><div><span class="eyebrow">01 / IMAGE INPUT</span><h2>Upload brain MRI</h2></div><span class="small-tag">JPG · PNG · MAX 12 MB</span></div>
+    <label class="dropzone" id="dropzone" for="imageInput">
+      <input id="imageInput" type="file" accept=".jpg,.jpeg,.png,image/jpeg,image/png" hidden>
+      <div class="upload-placeholder" id="uploadPlaceholder">
+        <span class="upload-icon"><svg viewBox="0 0 48 48" fill="none"><path d="M24 32V9m0 0-8 8m8-8 8 8M9 29v9a3 3 0 0 0 3 3h24a3 3 0 0 0 3-3v-9" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+        <strong>Drop your scan here</strong><span>or <u>browse files</u></span><small>JPG, JPEG, or PNG · up to 12 MB</small>
+      </div>
+      <img class="preview-image" id="imagePreview" alt="Selected MRI preview" hidden>
+      <span class="preview-badge" id="previewBadge" hidden>IMAGE PREVIEW</span>
+    </label>
+    <div class="quality-notice upload-quality-note">The quality screen checks basic image dimensions, contrast, and blur. It cannot verify that an image is a brain MRI; only proceed with a scan you have confirmed.</div>
+    <div class="file-meta" id="fileMeta" hidden><span class="file-meta-icon">▧</span><span id="fileName">—</span><span id="fileSize"></span><button class="icon-button" id="removeImage" type="button" aria-label="Remove selected image">×</button></div>
+    <div class="upload-actions"><button class="button button-primary button-wide" id="analyzeButton" type="button" disabled><span class="button-label">Analyze MRI</span><span class="button-spinner" hidden></span><span class="button-arrow">→</span></button><span class="privacy-note"><span>◈</span> Image stays on this device</span>
+      <label class="previous-context-option" id="previousAnalysisOption" hidden><input id="includePreviousAnalysis" type="checkbox"><span>Include previous model result<small>Only select this when both scans are from the same case. It does not establish progression.</small></span></label>
+    </div>
+    <div class="error-banner" id="analysisError" role="alert" hidden></div>
+    <div class="quality-panel" id="qualityResult" aria-live="polite" hidden></div>
+  </section>
+  <section class="section-card result-card">
+    <div class="section-title-row"><div><span class="eyebrow">02 / REVIEW OUTPUT</span><h2>Classification report</h2></div><span class="status-label" id="resultStatus"><i></i> AWAITING IMAGE</span></div>
+    <div class="result-empty" id="resultEmpty"><div class="empty-scan">◉</div><strong>Your report will appear here</strong><p>Choose an image and run the classifier to generate an educational review.</p></div>
+    <div class="result-content" id="resultContent" hidden>
+      <div class="prediction-highlight"><span class="prediction-label">TOP MODEL CATEGORY</span><strong id="predictedCategory">—</strong><span id="predictionConfidence">—</span></div>
+      <div class="probability-list" id="probabilityList"></div>
+      <div class="report-quick" id="quickFindings"></div>
+      <div class="heatmap-section" id="heatmapSection" hidden><div class="section-title-row"><div><span class="eyebrow">MODEL EXPLAINABILITY</span><h3>Grad-CAM visualization</h3></div></div><div class="heatmap-pair"><figure><img id="resultOriginal" alt="Original uploaded MRI"><figcaption>Original image</figcaption></figure><figure><img id="resultHeatmap" alt="Grad-CAM influence heatmap"><figcaption>Model influence overlay</figcaption></figure></div><p class="heatmap-note">Influence visualization only — not a tumor boundary, segmentation, or confirmed abnormality.</p></div>
+      <a class="button button-secondary button-wide report-link" id="fullReportLink" href="#" target="_blank" rel="noopener">View detailed report <span>↗</span></a>
+      <button class="button button-quiet button-wide" id="askAboutAnalysis" type="button">Ask the AI assistant about this result <span>→</span></button>
+    </div>
+  </section>
+</div>
+{% endblock %}

@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block title %}About Project{% endblock %}
+{% block breadcrumb %}About Project{% endblock %}
+{% block content %}
+<section class="page-heading">
+  <div><div class="eyebrow"><span class="eyebrow-line"></span> PROJECT OVERVIEW</div><h1>About <span class="text-gradient">NEUROVANTA AI</span></h1><p class="lead">See Beyond the Scan. Understand the Brain. An experimental research prototype for brain MRI education.</p></div>
+</section>
+<section class="about-hero section-card">
+  <div class="about-mark">NV</div><div><span class="eyebrow">NEUROVANTA AI · BRAIN MRI REVIEW</span><h2>Classification with clear boundaries.</h2><p>NEUROVANTA AI runs the project's existing TensorFlow/Keras convolutional neural network locally. It classifies an uploaded image as glioma, meningioma, no tumor, or pituitary and provides educational context around that output.</p></div>
+</section>
+<div class="about-grid">
+  <article class="section-card about-card"><span class="about-card-number">01</span><h3>What it does</h3><p>Resizes an image to 224 × 224 RGB, normalizes pixel values to [0, 1], and returns the model's category scores. Grad-CAM may show image regions that influenced the prediction.</p></article>
+  <article class="section-card about-card"><span class="about-card-number">02</span><h3>What it does not do</h3><p>It does not confirm a diagnosis, segment a tumor, or assess tissue damage, dimensions, exact location, grade, stage, or other abnormalities. A heatmap is not a tumor outline.</p></article>
+  <article class="section-card about-card"><span class="about-card-number">03</span><h3>Care and privacy</h3><p>Analysis history and uploaded images are stored on this device. Chat messages go to the LLM provider you configure; MRI images are not sent. Avoid entering identifying information.</p></article>
+</div>
+<section class="disclaimer-panel"><span class="disclaimer-icon">!</span><div><strong>Important medical disclaimer</strong><p>This is an experimental educational prototype, not a medical device or a substitute for professional care. The model can be wrong and its score is not a calibrated measure of clinical certainty. Always have the original scan reviewed by a qualified radiologist. Consult a healthcare professional about symptoms or care decisions.</p></div></section>
+{% endblock %}

@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#07111f">
+  <title>{% block title %}NEUROVANTA AI{% endblock %} · Brain MRI Review</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+  <script defer src="{{ url_for('static', filename='js/script.js') }}"></script>
+</head>
+<body data-page="{{ active_page }}">
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="{{ url_for('dashboard') }}" aria-label="NEUROVANTA AI dashboard">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 42 42" fill="none"><path d="M21 4.5 36 13v16L21 37.5 6 29V13L21 4.5Z" stroke="currentColor" stroke-width="1.5"/><path d="M21 12v18M12 17l18 9m0-9-18 9" stroke="currentColor" stroke-width="1.5"/><circle cx="21" cy="21" r="3" fill="currentColor"/></svg>
+        </span>
+        <span class="brand-copy"><strong>NEUROVANTA <em>AI</em></strong><small>See Beyond the Scan. Understand the Brain.</small></span>
+      </a>
+      <div class="nav-caption">WORKSPACE</div>
+      <nav class="side-nav" aria-label="Main navigation">
+        <a class="nav-link {% if active_page == 'dashboard' %}active{% endif %}" href="{{ url_for('dashboard') }}">
+          <span class="nav-icon">⌂</span><span>Dashboard</span><span class="nav-current"></span>
+        </a>
+        <a class="nav-link {% if active_page == 'analysis' %}active{% endif %}" href="{{ url_for('analysis_page') }}">
+          <span class="nav-icon">◉</span><span>MRI Analysis</span><span class="nav-current"></span>
+        </a>
+        <a class="nav-link {% if active_page == 'assistant' %}active{% endif %}" href="{{ url_for('assistant_page') }}">
+          <span class="nav-icon">✳</span><span>AI Medical Assistant</span><span class="nav-current"></span>
+        </a>
+        <a class="nav-link {% if active_page == 'history' %}active{% endif %}" href="{{ url_for('history_page') }}">
+          <span class="nav-icon">◷</span><span>Analysis History</span><span class="nav-current"></span>
+        </a>
+        <a class="nav-link {% if active_page == 'about' %}active{% endif %}" href="{{ url_for('about_page') }}">
+          <span class="nav-icon">ⓘ</span><span>About Project</span><span class="nav-current"></span>
+        </a>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="prototype-note">
+          <span class="status-pulse"></span>
+          <div><strong>Research prototype</strong><small>Educational use only</small></div>
+        </div>
+        <div class="sidebar-foot">NEUROVANTA AI <span>·</span> v1.0</div>
+      </div>
+    </aside>
+
+    <main class="main-shell">
+      <header class="topbar">
+        <button class="mobile-menu" id="menuToggle" aria-label="Toggle navigation" aria-expanded="false">☰</button>
+        <div class="breadcrumb"><span>Workspace</span><span class="crumb-sep">/</span><strong>{% block breadcrumb %}Dashboard{% endblock %}</strong></div>
+        <div class="topbar-right">
+          <span class="local-indicator"><i></i> Local &amp; private</span>
+          <span class="avatar">NV</span>
+        </div>
+      </header>
+      <div class="page-content">
+        {% block content %}{% endblock %}
+        <footer class="page-footer">
+          <span>For education and research only. Not a medical device or diagnosis.</span>
+          <a href="{{ url_for('about_page') }}">Safety &amp; limitations</a>
+        </footer>
+      </div>
+    </main>
+  </div>
+  <div class="toast-region" id="toastRegion" aria-live="polite"></div>
+  {% block scripts %}{% endblock %}
+</body>
+</html>
